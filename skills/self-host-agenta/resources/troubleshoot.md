@@ -236,14 +236,18 @@ default every image to `:latest`; a tag that has not been published yet, or a pi
 that predates a service, does not exist.
 
 **Fix.** Pin the image tags to a published release version in your env file. Use the same
-version for all four services:
+version for all four services. The web app is `web-mobile`; the old `web` service and its
+`AGENTA_WEB_IMAGE_TAG` were removed after v0.131.3.
 
 ```bash
-AGENTA_WEB_IMAGE_TAG=v0.105.6
-AGENTA_API_IMAGE_TAG=v0.105.6
-AGENTA_SERVICES_IMAGE_TAG=v0.105.6
-AGENTA_RUNNER_IMAGE_TAG=v0.105.6
+AGENTA_WEB_MOBILE_IMAGE_TAG=<version>
+AGENTA_API_IMAGE_TAG=<version>
+AGENTA_SERVICES_IMAGE_TAG=<version>
+AGENTA_RUNNER_IMAGE_TAG=<version>
 ```
+
+Replace `<version>` with a published release, for example the latest tag on
+https://github.com/Agenta-AI/agenta/releases .
 
 Version pinning: https://docs.agenta.ai/self-host/faq .
 
